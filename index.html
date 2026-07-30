@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dream Hotel Inn — Property Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">★</div>
+        <div>
+          <div class="brand-name">Dream Hotel Inn</div>
+          <div class="brand-sub">Property Desk</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Front Desk</button>
+        <button class="nav-btn" data-view="reservations">Reservations</button>
+        <button class="nav-btn" data-view="rooms">Rooms</button>
+        <button class="nav-btn" data-view="guests">Guests</button>
+      </nav>
+
+      <button class="reset-link" id="resetDemoBtn">↺ Restore demo data</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Dashboard -->
+      <section id="view-dashboard" class="view">
+        <header class="view-header">
+          <div>
+            <div class="eyebrow" id="todayLabel"></div>
+            <h1>Front Desk</h1>
+          </div>
+          <button class="btn btn-primary" onclick="openReservationForm()">+ New Reservation</button>
+        </header>
+
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2>Arrivals Today</h2>
+              <span class="muted" id="arrivalCount"></span>
+            </div>
+            <div id="arrivalsList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Departures Today</h2>
+              <span class="muted" id="departureCount"></span>
+            </div>
+            <div id="departuresList" class="list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>House Status</h2></div>
+            <div id="houseStatus"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>In House</h2></div>
+            <div id="inHouseList" class="list scroll"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservations -->
+      <section id="view-reservations" class="view hidden">
+        <header class="view-header">
+          <div>
+            <div class="eyebrow" id="resCountLabel"></div>
+            <h1>Reservations</h1>
+          </div>
+          <button class="btn btn-primary" onclick="openReservationForm()">+ New Reservation</button>
+        </header>
+
+        <div class="toolbar">
+          <input type="text" id="resSearch" class="input" placeholder="Search guest, room, or booking code" />
+          <div class="tabs" id="resTabs"></div>
+        </div>
+
+        <div class="card table-card">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Booking</th><th>Guest</th><th>Room</th><th>Stay</th>
+                <th>Total</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="resTableBody"></tbody>
+          </table>
+          <div id="resEmpty" class="empty hidden"></div>
+        </div>
+      </section>
+
+      <!-- Rooms -->
+      <section id="view-rooms" class="view hidden">
+        <header class="view-header">
+          <div>
+            <div class="eyebrow" id="roomCountLabel"></div>
+            <h1>Rooms</h1>
+          </div>
+          <div class="header-actions">
+            <select id="floorFilter" class="input select"></select>
+            <button class="btn btn-primary" onclick="openRoomForm()">+ Add Room</button>
+          </div>
+        </header>
+        <div class="room-grid" id="roomGrid"></div>
+      </section>
+
+      <!-- Guests -->
+      <section id="view-guests" class="view hidden">
+        <header class="view-header">
+          <div>
+            <div class="eyebrow" id="guestCountLabel"></div>
+            <h1>Guest Book</h1>
+          </div>
+          <button class="btn btn-primary" onclick="openGuestForm()">+ Add Guest</button>
+        </header>
+        <input type="text" id="guestSearch" class="input" style="max-width:320px;margin-bottom:16px" placeholder="Name, email, or country" />
+        <div class="card table-card">
+          <table class="table">
+            <thead>
+              <tr><th>Guest</th><th>Contact</th><th>Country</th><th>Stays</th><th></th></tr>
+            </thead>
+            <tbody id="guestTableBody"></tbody>
+          </table>
+          <div id="guestEmpty" class="empty hidden"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal root -->
+  <div id="modalRoot"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
